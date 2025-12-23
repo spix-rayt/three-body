@@ -33,8 +33,8 @@ function renderObjects() {
   meshes.length = 0;
 
   objects.forEach(obj => {
-    const geometry = new THREE.SphereGeometry(0.05, 16, 16);
-    const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const geometry = new THREE.SphereGeometry(0.025, 16, 16);
+    const material = new THREE.MeshBasicMaterial({ color: 0xff4500 });
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.set(obj.position.x, obj.position.y, 0);
     scene.add(mesh);
