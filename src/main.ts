@@ -1,5 +1,6 @@
 import './style.css'
 import * as THREE from 'three';
+import { objects } from './astronomicalObjects';
 
 const container = document.querySelector<HTMLDivElement>('#app')!;
 const scene = new THREE.Scene();
@@ -17,11 +18,29 @@ renderer.domElement.style.width = '100%';
 renderer.domElement.style.height = '100%';
 container.appendChild(renderer.domElement);
 
+const meshes: THREE.Mesh[] = [];
+
 function animate() {
   requestAnimationFrame(animate);
   renderer.render(scene, camera);
 }
 animate();
+renderObjects();
+
+function renderObjects() {
+  // Remove previous meshes
+  meshes.forEach(m => scene.remove(m));
+  meshes.length = 0;
+
+  objects.forEach(obj => {
+    const geometry = new THREE.SphereGeometry(0.05, 16, 16);
+    const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(obj.position.x, obj.position.y, 0);
+    scene.add(mesh);
+    meshes.push(mesh);
+  });
+}
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
