@@ -26,6 +26,11 @@ function animate() {
   objects.forEach(obj => {
     obj.position = obj.position.add(obj.velocity);
   });
+  // Update mesh positions to match objects
+  for (let i = 0; i < meshes.length; i++) {
+    const obj = objects[i];
+    meshes[i].position.set(obj.position.x, obj.position.y, 0);
+  }
   renderer.render(scene, camera);
 }
 animate();
