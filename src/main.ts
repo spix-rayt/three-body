@@ -22,6 +22,10 @@ const meshes: THREE.Mesh[] = [];
 
 function animate() {
   requestAnimationFrame(animate);
+  // Update positions of all astronomical objects
+  objects.forEach(obj => {
+    obj.position = obj.position.add(obj.velocity);
+  });
   renderer.render(scene, camera);
 }
 animate();
