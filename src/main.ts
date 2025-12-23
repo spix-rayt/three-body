@@ -4,6 +4,9 @@ import { AstronomicalObject } from './astronomicalObject';
 import { Vector2D } from './vector2d';
 import { objects, addObject, clearObjects } from './astronomicalObjects';
 
+const denominator = 50;
+let speed = 1 / denominator;
+
 function updatePositions(delta: number) {
   objects.forEach(obj => {
     obj.position = obj.position.add(obj.velocity.multiply(delta));
@@ -31,7 +34,7 @@ const meshes: THREE.Mesh[] = [];
 function animate() {
   requestAnimationFrame(animate);
   // Update positions of all astronomical objects
-  updatePositions(1 / 50);
+  updatePositions(speed);
   // Update mesh positions to match objects
   for (let i = 0; i < meshes.length; i++) {
     const obj = objects[i];
@@ -64,6 +67,12 @@ window.addEventListener('keydown', (e) => {
     addObject(new AstronomicalObject(new Vector2D(0, 0), new Vector2D(-0.93240737, -0.86473146)));
     addObject(new AstronomicalObject(new Vector2D(0.97000436, -0.24308753), new Vector2D(0.4662036850, 0.4323657300)));
     renderObjects();
+  } else if (e.key === 'PageUp') {
+    denominator *= 0.8;
+    speed = 1 / denominator;
+  } else if (e.key === 'PageDown') {
+    denominator *= 1.2;
+    speed = 1 / denominator;
   }
 }); 
 window.addEventListener('resize', () => {
