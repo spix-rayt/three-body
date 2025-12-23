@@ -12,6 +12,33 @@ function updatePositions(delta: number) {
     obj.position = obj.position.add(obj.velocity.multiply(delta));
   });
 }
+function updateVelocities(delta: number) {
+  // Compute gravitational acceleration for each object
+  const G = 1;
+  const n = objects.length;
+  // Temporary array to store velocity changes
+  const dv: Vector2D[] = new Array(n).fill(new Vector2D(0, 0));
+  for (let i = 0; i < n; i++) {
+    let acc = new Vector2D(0, 0);
+    const objA = objects[i];
+    for (let j = 0; j < n; j++) {
+      if (i === j) continue;
+      const objB = objects[j];
+      const rVec = objB.position.subtract(objA.position);
+      const distSq = rVec.magnitude() ** 2;
+      if (distSq === 0) continue; // avoid division by zero
+      const forceMag = G * objB.mass / distSq;
+      const forceDir = rVec.normalize();
+      const force = forceDir.multiply(forceMag);
+      acc = acc.add(force);
+    }
+    dv[i] = acc.multiply(delta);
+  }
+  // Update velocities
+  for (let i = 0; i < n; i++) {
+    objects[i].velocity = objects[i].velocity.add(dv[i]);
+  }
+}
 
 const container = document.querySelector<HTMLDivElement>('#app')!;
 const scene = new THREE.Scene();
@@ -33,6 +60,8 @@ const meshes: THREE.Mesh[] = [];
 
 function animate() {
   requestAnimationFrame(animate);
+  // Update velocities based on gravitational forces
+  updateVelocities(speed);
   // Update positions of all astronomical objects
   updatePositions(speed);
   // Update mesh positions to match objects
