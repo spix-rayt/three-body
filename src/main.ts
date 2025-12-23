@@ -1,6 +1,7 @@
 import './style.css'
 import * as THREE from 'three';
-import { objects } from './astronomicalObjects';
+import { AstronomicalObject } from './astronomicalObject';
+import { objects, addObject, clearObjects } from './astronomicalObjects';
 
 const container = document.querySelector<HTMLDivElement>('#app')!;
 const scene = new THREE.Scene();
@@ -51,6 +52,15 @@ function renderObjects() {
   });
 }
 
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Home') {
+    clearObjects();
+    addObject(new AstronomicalObject(new Vector2D(-0.97000436, 0.24308753), new Vector2D(0.4662036850, 0.4323657300)));
+    addObject(new AstronomicalObject(new Vector2D(0, 0), new Vector2D(-0.93240737, -0.86473146)));
+    addObject(new AstronomicalObject(new Vector2D(0.97000436, -0.24308753), new Vector2D(0.4662036850, 0.4323657300)));
+    renderObjects();
+  }
+}); 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
