@@ -4,7 +4,7 @@ import { AstronomicalObject } from './astronomicalObject';
 import { Vector2D } from './vector2d';
 import { objects, addObject, clearObjects } from './astronomicalObjects';
 
-const denominator = 50;
+let denominator = 50;
 let speed = 1 / denominator;
 
 function updatePositions(delta: number) {
