@@ -29,6 +29,10 @@ export class Vector2D {
     return new Vector2D(this.x / mag, this.y / mag);
   }
 
+  multiply(scalar: number): Vector2D {
+    return new Vector2D(this.x * scalar, this.y * scalar);
+  }
+
   toString(): string {
     return `(${this.x}, ${this.y})`;
   }

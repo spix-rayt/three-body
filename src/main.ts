@@ -4,6 +4,12 @@ import { AstronomicalObject } from './astronomicalObject';
 import { Vector2D } from './vector2d';
 import { objects, addObject, clearObjects } from './astronomicalObjects';
 
+function updatePositions(delta: number) {
+  objects.forEach(obj => {
+    obj.position = obj.position.add(obj.velocity.multiply(delta));
+  });
+}
+
 const container = document.querySelector<HTMLDivElement>('#app')!;
 const scene = new THREE.Scene();
 
@@ -25,9 +31,7 @@ const meshes: THREE.Mesh[] = [];
 function animate() {
   requestAnimationFrame(animate);
   // Update positions of all astronomical objects
-  objects.forEach(obj => {
-    obj.position = obj.position.add(obj.velocity);
-  });
+  updatePositions(1 / 50);
   // Update mesh positions to match objects
   for (let i = 0; i < meshes.length; i++) {
     const obj = objects[i];
