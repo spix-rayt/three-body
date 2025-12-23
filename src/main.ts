@@ -1,6 +1,7 @@
 import './style.css'
 import * as THREE from 'three';
 import { AstronomicalObject } from './astronomicalObject';
+import { Vector2D } from './vector2d';
 import { objects, addObject, clearObjects } from './astronomicalObjects';
 
 const container = document.querySelector<HTMLDivElement>('#app')!;
